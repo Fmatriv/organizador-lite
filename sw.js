@@ -1,5 +1,5 @@
 const PREFIX = 'organizador-lite:' + self.registration.scope + ':';
-const CACHE = PREFIX + '0.3.0';
+const CACHE = PREFIX + '0.4.0';
 const base = new URL(self.registration.scope);
 const shell = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,base).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(x=>new Request(x,{cache:'reload'}))))));
